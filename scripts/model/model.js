@@ -1,7 +1,6 @@
 
-// import { state, subscribe, publish } from "./store/store.js"
 
-export const fetchAPI = {
+const fetchAPI = {
     getThoughtById : async function (id) {
         const request = "./scripts/model/store/data.json"
         try {

@@ -1,5 +1,3 @@
-
-
 let state = {
     isFormView : false,
     isDarkmode : false,
@@ -24,24 +22,24 @@ function reducer(type, newState){
             return ({...state, thoughtData})
         }
         case "fillSlot" : {
-            let score = state.score
+            let score = parseInt(state.score)
             score += parseInt(newState.bonus)
             let [...slotsList] = state.slotsList
-            let temp;
-             !slotsList.includes(parseInt(newState.id))  
-            ? temp = parseInt(newState.id)
-            : temp = null
+            let temp = !(slotsList.includes(parseInt(newState.id)))  
+            ? parseInt(newState.id)
+            : null
             slotsList = slotsList.map(
                 (n) => n === parseInt(newState.id) 
                 ? n = temp 
                 : n = n
             )
-            // console.log("score : ", score)
+            // console.log("score : ", newState)
             // 
             return ({...state, slotsList, score})
         }
         case "emptySlot" : {
             const {...thoughtData} = newState
+            console.log("empty : ", newState)
             // 
             return ({...state, thoughtData})
         }
@@ -66,13 +64,17 @@ function reducer(type, newState){
         }
     }
 }
-// 
-export function store(){
-    // 
+
+function store(){
+    /**
+     * 
+     * @param {string} type type of action
+     * @param {object} data 
+     * @returns 
+     */
     function dispatch(type, data){
         const newState = reducer(type, data)
         state = newState
-        // console.log(type, state)
         return state
     }
     // 
@@ -95,4 +97,3 @@ export function store(){
     // 
     return { publish, subscribe, dispatch, state }
 }
-
